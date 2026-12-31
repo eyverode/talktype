@@ -1,0 +1,7 @@
+*.min.js
+*.min.mjs
+pdfjs/
+ort/
+vendor/
+zxing/
+**/assets/index-*

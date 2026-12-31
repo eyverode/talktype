@@ -1,0 +1,41 @@
+name: Website
+
+# eyver.top/talktype: the pages in docs/ plus the installer of the latest
+# release. The app looks for updates there, so both must change together.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Add the latest installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName); then
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir docs \
+              --pattern talktype-setup.exe --pattern talktype-setup.exe.sha256 --pattern version.json
+            cd docs && sha256sum --check talktype-setup.exe.sha256
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: docs }
+      - id: deploy
+        uses: actions/deploy-pages@v4

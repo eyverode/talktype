@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Talktype · Mientras hablas</title>
+<style>
+@font-face{font-family:A;src:url(../../app/resources/fonts/titular.ttf);font-weight:800}
+@font-face{font-family:B;src:url(../../app/resources/fonts/fuerte.ttf);font-weight:700}
+@font-face{font-family:C;src:url(../../app/resources/fonts/texto.ttf)}
+body{margin:0;overflow:hidden;background:#151218}
+</style>
+<canvas width="1920" height="1080"></canvas>
+<script src="base.js"></script>
+<script>
+const ctx=$('canvas').getContext('2d',{alpha:false}), pi=Math.PI, red='#bf2508', ink='#251815', coral='#ff7454';
+document.documentElement.lang=LANG; // LANG viene de base.js
+// textos por idioma; la tarjeta de dictado es una grabación real de la app en español y se queda igual
+const TX={es:{w:['Habla.','Ya','se','lee.'],sub:'Dictado en vivo para Windows',h:'Mientras hablas',hs:'Cada frase toma forma en pantalla.',l1:'Mañana a las tres revisamos el diseño. Te envío',l2:'el último borrador antes de comer para que lo veas.',ok:'✓   Texto pegado',v:['Tu voz','se queda','aquí.'],vs:'Sin conexión. Sin cuenta.',free:'Gratis para Windows'},
+ en:{w:['Speak.','It’s','already','written.'],sub:'Live dictation for Windows',h:'As you speak',hs:'Every sentence takes shape on screen.',l1:'Tomorrow at three we review the design. I’ll send you',l2:'the latest draft before lunch so you can take a look.',ok:'✓   Text pasted',v:['Your voice','stays','here.'],vs:'Offline. No account.',free:'Free for Windows'}}[LANG];
+const sources=['tarjeta.webp',`cap/general-${LANG}.png`,`cap/modelos-${LANG}.png`,`cap/historial-${LANG}.png`].map(src=>{
+  const im=new Image();im.src=src;return im;
+});
+window.DUR=20;
+window.listo=Promise.all([...sources.map(im=>im.decode()),...['800 180px A','700 70px B','48px C'].map(s=>document.fonts.load(s))]).then(()=>render(0));
+const fade=(t,d=.36)=>sale(P(t,0,d)), move=(t,d=.5)=>mueve(P(t,0,d));
+function layer(x,y,s,alpha,fn){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.globalAlpha*=clamp(alpha);fn();ctx.restore();
+}
+// centros de cada palabra de una frase centrada en 0, con su ancho real
+function wordsX(ws,sz,s){ctx.font='800 '+sz+'px A';ctx.letterSpacing=(-.035*sz)+'px';const w=ws.map(x=>ctx.measureText(x).width),g=sz*.24,tot=w.reduce((a,b)=>a+b)+g*(ws.length-1);let x=-tot/2;return w.map(v=>{const c=(x+v/2)*s;x+=v+g;return c})}
+// la grabación de la tarjeta está en español: en otro idioma se dibuja igual, con el texto de TX
+function card(frame,t){
+  const all=(TX.l1+' '+TX.l2).split(' '), n=Math.max(1,Math.round(all.length*Math.min(1,frame/132))), ws=all.slice(0,n), live=n<all.length;
+  ctx.save();ctx.translate(-400,-120);ctx.font='26px C';ctx.letterSpacing='0px';
+  const lines=[[]];for(const w of ws){const l=lines.at(-1);if(l.length&&ctx.measureText([...l,w].join(' ')).width>700)lines.push([w]);else l.push(w)}
+  const h=111+30*lines.length, top=236-h, g=ctx.createLinearGradient(8,0,792,0);
+  [[0,'#241718'],[.5,'#322628'],[.8,'#3d211d'],[1,'#2a1a1a']].forEach(([o,c])=>g.addColorStop(o,c));
+  ctx.beginPath();ctx.roundRect(8,top,784,h,30);ctx.fillStyle=g;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='rgba(255,220,210,.35)';ctx.stroke();
+  let k=0;ctx.textAlign='left';
+  lines.forEach((l,i)=>{let x=44;for(const w of l){ctx.fillStyle=live&&k>=n-3?coral:'#f3e9e4';ctx.fillText(w,x,top+53+30*i);x+=ctx.measureText(w+' ').width;k++}
+    if(live&&i===lines.length-1){ctx.fillStyle=coral;ctx.fillRect(x-4,top+32+30*i,2,28)}});
+  ctx.beginPath();ctx.arc(48,198,15,0,2*pi);ctx.fillStyle='rgba(191,37,8,.35)';ctx.fill();ctx.beginPath();ctx.arc(48,198,6,0,2*pi);ctx.fillStyle='#e0533c';ctx.fill();
+  for(let i=0;i<9;i++){const bh=16+14*Math.abs(Math.sin(t*9+i*1.3));ctx.beginPath();ctx.roundRect(340+i*14,198-bh/2,8,bh,4);ctx.fillStyle='#e0533c';ctx.fill()}
+  ctx.font='22px C';ctx.textAlign='right';ctx.fillStyle='#c9bdb8';ctx.fillText('0:0'+Math.floor(frame/30),716,206);
+  ctx.beginPath();ctx.arc(752,198,21,0,2*pi);ctx.fillStyle='rgba(255,255,255,.08)';ctx.fill();
+  ctx.strokeStyle='#d8ccc7';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(744,190);ctx.lineTo(760,206);ctx.moveTo(760,190);ctx.lineTo(744,206);ctx.stroke();
+  ctx.restore();
+}
+function box(x,y,w,h,r,c){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=c;ctx.fill()}
+function type(str,x,y,sz,c,font='A',align='center'){
+  ctx.font=(font==='A'?'800 ':font==='B'?'700 ':'')+sz+'px '+font;
+  ctx.letterSpacing=font==='A'?(-.035*sz)+'px':'0px';ctx.textAlign=align;ctx.fillStyle=c;ctx.fillText(str,x,y);
+}
+function wings(w,color,t){
+  layer(-w/2,-w*.48,w/100,1,()=>{
+    for(const [i,d] of ['M4 46L38 46C38 64.778 22.778 80 4 80Z','M42 16L96 16C96 45.823 71.823 70 42 70Z'].entries()){
+      const f=fade(t-.09*i,.62); layer(0,32*(1-f),1,f,()=>{ctx.fillStyle=color;ctx.fill(new Path2D(d))});
+    }
+  });
+}
+function bg(color){ctx.fillStyle=color;ctx.fillRect(0,0,1920,1080)}
+function glow(x,y,r,color){
+  const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');
+  ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2);
+}
+// The two curved edges follow the shape of the wings.
+function silk(t,alpha){
+  layer(960,540,1,alpha,()=>{
+    for(let i=0;i<6;i++){
+      const r=760+i*84, a=t*.55+i*.44;
+      const x=-1080+Math.sin(a)*130,y=-310+Math.cos(a)*85;
+      const g=ctx.createRadialGradient(x,y,r-120,x,y,r);
+      ['#55111b00','#c0251733','#ff613a66','#ffb286aa','#fff6dfee'].forEach((s,j)=>g.addColorStop([0,.62,.93,.99,1][j],s));
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,pi*2);ctx.fill();
+    }
+  })
+}
+function wave(t,x,y,amp,width,col){
+  const n=59;
+  for(let i=0;i<n;i++){
+    const u=i/(n-1), h=8+amp*Math.sin(pi*u)**1.1*(.11+.6*Math.sin(u*11+t*4)**2+.29*Math.sin(u*22-t*6)**2);
+    box(x+(u-.5)*width-3,y-h/2,Math.min(11,width/85),h,5,col);
+  }
+}
+function opening(t){
+  bg('#fff5eb');glow(960,450,920,'#ffffffff');
+  const morph=move(t-.45,.65), exit=move(t-2.48,.52);
+  wave(t,960,540-250*morph,412-296*morph,1420-1000*morph,red);
+  layer(960,540,1+.035*t+.18*exit,1-exit,()=>{
+    const xs=LANG==='es'?[-408,-8,238,516]:wordsX(TX.w,193,LANG==='en'?.78:1);
+    for(const [i,str] of TX.w.entries()){
+      const k=fade(t-.64-i*.16,.54);
+      layer(xs[i],95+(1-k)*100,LANG==='en'?.78:1,k,()=>type(str,0,0,193,i===0?ink:red))
+    }
+    const k=fade(t-1.44,.6);
+    layer(0,236+35*(1-k),1,k,()=>type(TX.sub,0,0,48,ink,'C'))
+  })
+  if(exit) box(0,1080*(1-exit),1920,1100,0,'#151218');
+}
+function live(t){
+  bg('#151218');glow(1150,-400,1150,'#922c2744');glow(1200,1490,950,'#93241755');
+  silk(t,.14);const s=fade(t,.58),swap=move(t-4.92,.60),leave=move(t-6.56,.44);
+  layer(960,242+60*(1-s)-leave*180,1,s*(1-leave),()=>{
+    type(TX.h,0,0,120,'#fff5eb');type(TX.hs,0,92,50,'#dfbcb1','C')
+  })
+  const frame=Math.floor(clamp((t-.32)*30,0,149));
+  const z=1.45+.095*Math.sin(t*.68);
+  layer(960,636+100*(1-s)-swap*80,z,1-swap,()=>{
+    if(LANG==='es')ctx.drawImage(sources[0],(frame%10)*800,Math.floor(frame/10)*240,800,240,-400,-120,800,240);
+    else card(frame,t);
+  });
+  layer(960,625+170*(1-swap),.9+.1*swap,swap*(1-leave),()=>{
+    box(-715,-162,1430,324,52,'#fffaf5');
+    type(TX.l1,-646,-52,57,ink,'C','left');
+    type(TX.l2,-646,26,57,ink,'C','left');
+    type(TX.ok,-646,110,38,red,'B','left')
+  })
+  wave(t,960,929,72,590,coral)
+  if(leave)box(0,1080*(1-leave),1920,1080,0,'#fff7f0')
+}
+function desktop(t){
+  bg('#fff7f0');glow(1680,880,1000,'#ffab83aa');glow(770,180,810,'#ffffffff');
+  const a=fade(t,.7),end=move(t-4.45,.55);
+  layer(130,380+150*(1-a)-end*200,1,a*(1-end),()=>{
+    layer(65,-166,1,1,()=>wings(148,red,t));
+    type(TX.v[0],0,52,151,ink,'A','left');type(TX.v[1],0,199,151,ink,'A','left');
+    type(TX.v[2],0,346,151,red,'A','left');
+    type(TX.vs,5,460,47,ink,'C','left')
+  });
+  for(let j=0;j<3;j++){
+    const d=t-[0,1.46,2.87][j],q=fade(d,.8);if(!q)continue;
+    const k=move(d-1.46,.65)*(j<2?1:0);
+    layer(1430+870*(1-q)+420*end-45*k,555+140*(1-q)-70*end,.915+.085*q+.025*d-.14*k,q*(1-k),()=>{
+      ctx.rotate((1-q)*.1-.022+.009*d);
+      ctx.shadowColor='#84251238';ctx.shadowBlur=60;ctx.shadowOffsetY=26;box(-449,-348,898,696,36,'white');
+      ctx.shadowColor='transparent';ctx.clip();
+      const im=sources[j+1];ctx.drawImage(im,-449,-348,898,898*im.height/im.width);
+    })
+  }
+  if(end)box(0,1080*(1-end),1920,1080,0,'#8e150d')
+}
+function finale(t){
+  bg('#981406');glow(1100,425,1130,'#ee3b11ff');silk(t,.54);
+  const b=fade(t-.48,.78);
+  layer(990,472,1+.019*t,1,()=>{
+    layer(-434+410*(1-b),0,1+.42*(1-b),1,()=>wings(240,'#fff7eb',t));
+    layer(150,82+80*(1-b),1,b,()=>type('talktype',0,0,259,'#fff7eb'))
+  });
+  layer(984,720+56*(1-b),1,fade(t-1.02,.72),()=>type(TX.free,0,0,64,'white','B'));
+  layer(984,823,1,fade(t-1.5,.78),()=>type('eyver.top/talktype',0,0,46,'#ffe4d2','C'));
+}
+window.render=t=>{ctx.save(); if(t<3)opening(t);else if(t<10)live(t-3);else if(t<15)desktop(t-10);else finale(t-15);ctx.restore()};
+</script></html>
