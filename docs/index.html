@@ -28,11 +28,10 @@
 :root{--sale:cubic-bezier(.23,1,.32,1);color-scheme:light dark;--rojo:#bf2508;--vino:#4a0f2a;--tinta:#251815;--gris:#60514e;--fondo:#fff;--bloque:#f5f2f2;--linea:#e9e5e4;--acento:#bf2508}
 @media(prefers-color-scheme:dark){:root{--tinta:#f5f2f2;--gris:#aa9f9c;--fondo:#170c0a;--bloque:#251815;--linea:#4c3d3a;--acento:#f9674d}}
 *{box-sizing:border-box;margin:0}
-html{scroll-padding-top:100px;scrollbar-gutter:stable}
+html{scroll-padding-top:88px;scrollbar-gutter:stable}
 html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none!important}
 body{font:400 18px/1.55 Hanken,system-ui,sans-serif;color:var(--tinta);background:var(--fondo);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 h1,h2,h3,dt{font-family:Gabarito,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
-h1{font-size:clamp(50px,7.4vw,104px)}
 h2{font-size:clamp(36px,5vw,64px)}
 h3,dt{font-size:24px;line-height:1.15;letter-spacing:-.015em}
 p{text-wrap:pretty;max-width:60ch}
@@ -45,19 +44,37 @@ section{padding-block:clamp(72px,10vw,136px)}
 kbd,code{font:700 .86em/1 Hanken,sans-serif;background:var(--bloque);border:1px solid var(--linea);border-radius:7px;padding:3px 8px;white-space:nowrap}
 code{font:400 .86em/1.4 ui-monospace,Consolas,monospace;white-space:normal;overflow-wrap:anywhere}
 
-/* Barra de vidrio: refracta lo que pasa por debajo en Chromium; en los demás, desenfoque. El tinte mantiene el texto legible. */
-nav{position:fixed;z-index:9;top:16px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;height:60px;padding:0 8px 0 22px;border-radius:30px;width:max-content;max-width:calc(100% - 24px);
-  box-shadow:inset 1.5px 1.5px 1px -.5px rgb(255 255 255/.55),inset -1px -1px 1px -.5px rgb(255 255 255/.3),0 10px 30px rgb(74 15 42/.22)}
-nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--fondo) 74%,transparent)}
-nav.lg-css-glass{-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
-@media(prefers-reduced-transparency:reduce){nav{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}nav::before{background:var(--fondo)}}
-nav img{height:26px;width:auto;margin-right:14px}
-nav a,nav button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:none;font:700 15px/1 Hanken,sans-serif;color:var(--tinta);text-decoration:none;cursor:pointer}
-nav a:hover,nav button:hover{background:color-mix(in srgb,var(--tinta) 8%,transparent)}
-nav .lleno{background:var(--rojo);color:#fff}
-nav .lleno:hover{background:var(--vino)}
-.oscuro{display:none!important}
-@media(prefers-color-scheme:dark){.claro{display:none!important}.oscuro{display:block!important}}
+/* La cabecera son las dos alas de la marca: la comilla que abre lleva el menú; la que cierra, el código y la descarga. */
+.ala{position:fixed;z-index:11;top:0;display:flex;align-items:center;gap:4px;height:72px;background:var(--rojo);color:#fff}
+.abre{left:0;padding:0 56px 0 clamp(8px,1.6vw,24px);border-radius:0 0 72px 0}
+.cierra{right:0;padding:0 clamp(12px,1.6vw,24px) 0 52px;border-radius:0 0 0 72px}
+.ala a,.ala button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 13px;border:0;border-radius:22px;background:none;font:700 16px/1 Hanken,sans-serif;color:inherit;text-decoration:none;cursor:pointer}
+.ala a:hover,.ala button:hover{background:rgb(255 255 255/.16)}
+.ala :focus-visible,#menu :focus-visible{outline-color:#fff;outline-offset:-2px}
+.ala .marca{padding:0 8px}.ala .marca:hover{background:none}
+.menu{position:relative;width:48px;height:48px;padding:0!important}
+.menu i{position:absolute;left:14px;width:20px;height:3px;border-radius:2px;background:#fff;transition:transform .35s var(--sale),width .35s var(--sale)}
+.menu i:first-of-type{top:18px}.menu i:nth-of-type(2){top:27px;width:13px}
+.con-menu .menu i:first-of-type{transform:translateY(4.5px) rotate(45deg)}.con-menu .menu i:nth-of-type(2){width:20px;transform:translateY(-4.5px) rotate(-45deg)}
+.lee{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.gato{width:21px;height:21px;fill:currentColor}.estrella{width:16px;height:16px;fill:currentColor;margin-right:-3px}
+.ala .baja{margin-left:6px;background:#fff;color:var(--rojo)}.ala .baja:hover{background:#ffe4dd}
+/* El ala que abre crece hasta ser el menú. */
+#menu .ala{position:absolute;background:none}
+#menu{position:fixed;inset:0 auto auto 0;margin:0;border:0;width:min(640px,100vw);max-height:100dvh;overflow:hidden auto;padding:112px 88px 48px clamp(22px,3vw,48px);background:var(--rojo);color:#fff;border-radius:0 0 220px 0;
+  clip-path:inset(0 100% 100% 0 round 0 0 72px 0);transition:clip-path .34s cubic-bezier(.77,0,.175,1),overlay .34s allow-discrete,display .34s allow-discrete}
+#menu:popover-open{clip-path:inset(0 0 0 0 round 0 0 220px 0);transition-duration:.5s}
+@starting-style{#menu:popover-open{clip-path:inset(0 70% 88% 0 round 0 0 72px 0)}}
+#menu nav{display:grid;justify-items:start}
+#menu nav a{min-height:60px;display:inline-flex;align-items:center;padding-right:10px;color:#fff;font:800 clamp(34px,4.4vw,52px)/1.1 Gabarito,sans-serif;letter-spacing:-.03em;text-decoration:none}
+#menu nav a span::after{content:"";display:inline-block;width:3px;height:.8em;margin-left:8px;vertical-align:-.06em;background:#fff;opacity:0}
+#menu nav a:is(:hover,:focus-visible) span::after{animation:pulso 1.06s steps(2,jump-none) infinite;opacity:1}
+#menu:popover-open nav a{animation:escribe .34s linear backwards;animation-delay:calc(.16s + var(--k,0)*.1s)}
+#menu nav a:nth-child(2){--k:1}#menu nav a:nth-child(3){--k:2}#menu nav a:nth-child(4){--k:3}#menu nav a:nth-child(5){--k:4}
+.repo{display:flex;align-items:center;gap:14px;width:min(400px,100%);margin-top:32px;padding:16px 20px;border-radius:24px;background:#fff;color:#251815;text-decoration:none}
+.repo:hover{background:#ffe4dd}.repo .gato{width:32px;height:32px;flex:none}.repo span b{display:block}.repo>span{flex:1;font-size:15px;line-height:1.4}.repo b span,.repo em{font-style:normal}.repo em{display:flex;align-items:center;gap:6px;color:var(--rojo)}
+.otro{min-height:44px;margin-top:12px;padding:0;border:0;background:none;color:#fff;font:700 17px/1 Hanken,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.repo :focus-visible{outline-color:var(--rojo)}
 
 .botones{display:flex;flex-wrap:wrap;gap:12px}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:28px;font-weight:700;text-decoration:none;color:var(--tinta);background:var(--bloque);transition:background-color .15s,transform .2s var(--sale)}
@@ -67,24 +84,21 @@ nav .lleno:hover{background:var(--vino)}
 .boton.lleno{background:var(--rojo);color:#fff}
 .boton.lleno:hover{background:var(--vino)}
 
-.hero{position:relative;overflow:hidden;background:var(--rojo);color:#fff;padding-block:clamp(128px,14vw,184px) 0}
-.hero .ancho{position:relative;display:grid;gap:28px}
-.hero .lema{font-size:21px;max-width:40ch}
-.hero .boton{background:#fff;color:var(--rojo)}
-.hero .boton:hover{background:#ffe4dd}
-.hero .boton.linea{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.5)}
-.hero .boton.linea:hover{background:rgb(255 255 255/.14)}
-.hero small{font-size:15px}
-.hero :focus-visible{outline-color:#fff}
-.alas{position:absolute;right:-5vw;top:-2vw;width:min(50vw,660px);fill:rgb(255 255 255/.1);overflow:visible}
-.alas path{transform-origin:40px 46px;animation:bate 1.1s cubic-bezier(.16,1,.3,1) backwards}
-.alas path:nth-child(2){animation-delay:.09s;--g:-70deg}
-@keyframes bate{from{transform:rotate(var(--g,60deg)) scale(.3);opacity:0}}
+.hero{display:grid;grid-template-rows:1fr auto auto;min-height:max(100svh,680px);padding-block:clamp(104px,12vh,150px) clamp(20px,3vh,36px)}
+.hero{width:min(1680px,100% - clamp(32px,6vw,112px))}
+h1{align-self:center;font-size:clamp(56px,min(11.6vw,24svh),220px);line-height:.88;letter-spacing:-.045em;text-wrap:wrap}
+html[lang=es] h1{font-size:clamp(56px,min(12.4vw,24svh),230px)}
+.fin{display:inline-block;height:.5em;width:auto;margin-left:.1em;vertical-align:.13em;fill:var(--acento)}
+.fin path{transform-origin:42px 16px;animation:bate .7s cubic-bezier(.16,1,.3,1) .95s backwards}.fin path+path{transform-origin:4px 46px;animation-delay:1.05s}
+.entrada{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 64px;margin-top:clamp(20px,4vh,48px)}
+.lema{font-size:clamp(19px,1.6vw,24px);line-height:1.45;max-width:36em}
+.entrada .boton{min-height:64px;padding:0 34px;border-radius:32px;font-size:19px}
+.entrada small{display:block;margin-top:10px;max-width:22em;font-size:15px;line-height:1.4;color:var(--gris)}
+@keyframes bate{from{transform:rotate(-70deg) scale(.2);opacity:0}}
 
 /* La demostración: la misma tarjeta que sale en pantalla al dictar. */
-.demo{margin-top:clamp(28px,4vw,56px);background:var(--fondo);color:var(--tinta);border-radius:32px 32px 0 0;padding:clamp(24px,4vw,48px) clamp(20px,4vw,56px) 36px;min-height:380px;display:grid;grid-template-rows:1fr auto;gap:28px}
-.demo small{color:var(--gris)}
-#texto{font-size:clamp(24px,3vw,38px);line-height:1.3;min-height:2.6em;max-width:none;margin-top:8px}
+.demo{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,394px) minmax(0,1fr);align-items:end;gap:24px;min-height:94px;margin-top:clamp(20px,4vh,44px);padding-top:18px;border-top:3px solid var(--tinta)}
+#texto{font-size:clamp(18px,1.7vw,25px);line-height:1.3;max-width:none;align-self:start}
 #texto::after,#oido::after{content:"";display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-.12em;background:var(--acento);animation:pulso 1.06s steps(2,jump-none) infinite}
 @keyframes pulso{to{opacity:0}}
 #tarjeta{position:relative;justify-self:center;width:184px;height:40px;border-radius:20px;background:#251815;border:1px solid #4c3d3a;color:#aa9f9c;overflow:hidden;transition:width .42s cubic-bezier(.7,0,.2,1),height .42s cubic-bezier(.7,0,.2,1)}
@@ -127,9 +141,9 @@ footer{padding-block:40px;font-size:15px;color:var(--gris);display:grid;gap:8px}
 /* Movimiento: se dicta (provisional), se suelta la tecla y el texto cae escrito. */
 h1 i{display:inline-block;font-style:normal;animation:dicta .9s var(--sale) backwards;animation-delay:calc(var(--k)*110ms)}
 @keyframes dicta{0%{opacity:0;transform:translateY(.3em)}30%,65%{opacity:.45;transform:none}}
-.demo{position:relative;animation:sube .8s var(--sale) .15s backwards}
+.demo{animation:sube .8s var(--sale) .15s backwards}
 @keyframes sube{from{opacity:0;transform:translateY(48px)}}
-.teclas{position:absolute;right:clamp(20px,4vw,56px);top:clamp(20px,3vw,36px);display:flex;gap:6px}
+.teclas{justify-self:end;align-self:start;display:flex;gap:6px}
 .teclas kbd{box-shadow:0 3px 0 var(--linea);transition:transform .12s,box-shadow .12s,background-color .12s,color .12s}
 .pulsa .teclas kbd{transform:translateY(3px);box-shadow:0 0 0 var(--linea);background:var(--rojo);border-color:var(--rojo);color:#fff}
 #texto.cae{animation:escribe .3s linear backwards}
@@ -146,8 +160,8 @@ h1 i{display:inline-block;font-style:normal;animation:dicta .9s var(--sale) back
 @keyframes acerca{from{opacity:0;transform:scale(.92)}}
 .caso.ve .caso-texto{animation:sube .7s var(--sale) backwards}
 .caso.ve>img{animation:escribe .9s var(--sale) .15s backwards}
-#funciones .caso:nth-child(2).ve>img{animation:acerca .9s var(--sale) .15s backwards}
-#funciones .caso:nth-child(3).ve>img{animation:baja .9s var(--sale) .15s backwards}
+#features .caso:nth-child(2).ve>img{animation:acerca .9s var(--sale) .15s backwards}
+#features .caso:nth-child(3).ve>img{animation:baja .9s var(--sale) .15s backwards}
 @keyframes baja{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 .caso.ve kbd{animation:teclea .5s var(--sale) .6s}
 .caso.ve kbd+kbd{animation-delay:.75s}
@@ -166,15 +180,15 @@ dl.ve div:nth-child(2){animation-delay:.08s}dl.ve div:nth-child(3){animation-del
 
 /* Créditos: la ventana nace del enlace (--dx, --dy) y vuelve a él. */
 footer a{display:inline-block;padding-block:4px}
-html:has(#creditos[open]){overflow:hidden}
-#creditos{margin:auto;width:min(640px,100% - 32px);max-width:none;max-height:min(84dvh,760px);padding:0;border:0;border-radius:28px;flex-direction:column;overflow:hidden;background:var(--fondo);color:var(--tinta);box-shadow:0 30px 80px rgb(20 6 3/.4),0 0 0 1px var(--linea);
+html:has(#credits[open]){overflow:hidden}
+#credits{margin:auto;width:min(640px,100% - 32px);max-width:none;max-height:min(84dvh,760px);padding:0;border:0;border-radius:28px;flex-direction:column;overflow:hidden;background:var(--fondo);color:var(--tinta);box-shadow:0 30px 80px rgb(20 6 3/.4),0 0 0 1px var(--linea);
   opacity:0;transform:translate(var(--dx,0),var(--dy,24px)) scale(.2);transition:transform .24s cubic-bezier(.4,0,1,1),opacity .2s ease-in,overlay .24s allow-discrete,display .24s allow-discrete}
-#creditos[open]{display:flex;opacity:1;transform:none;transition:transform .5s var(--sale),opacity .25s,overlay .5s allow-discrete,display .5s allow-discrete}
-#creditos::backdrop{background:rgb(23 12 10/.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .24s,overlay .24s allow-discrete,display .24s allow-discrete}
-#creditos[open]::backdrop{opacity:1;transition-duration:.4s}
-@starting-style{#creditos[open]{opacity:0;transform:translate(var(--dx,0),var(--dy,24px)) scale(.2)}#creditos[open]::backdrop{opacity:0}}
+#credits[open]{display:flex;opacity:1;transform:none;transition:transform .5s var(--sale),opacity .25s,overlay .5s allow-discrete,display .5s allow-discrete}
+#credits::backdrop{background:rgb(23 12 10/.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .24s,overlay .24s allow-discrete,display .24s allow-discrete}
+#credits[open]::backdrop{opacity:1;transition-duration:.4s}
+@starting-style{#credits[open]{opacity:0;transform:translate(var(--dx,0),var(--dy,24px)) scale(.2)}#credits[open]::backdrop{opacity:0}}
 .cabeza{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 16px 12px 28px;border-bottom:1px solid var(--linea)}
-#creditos h2{font-size:30px}
+#credits h2{font-size:30px}
 .cabeza button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--bloque);color:var(--tinta);font:700 15px/1 Hanken,sans-serif;cursor:pointer}
 .cabeza button:hover{background:var(--linea)}
 .cuerpo{overflow-y:auto;overscroll-behavior:contain;padding:8px 28px 28px;font-size:15px;min-height:0}
@@ -182,54 +196,65 @@ html:has(#creditos[open]){overflow:hidden}
 .cuerpo ul{list-style:none;padding:0}
 .cuerpo li{padding-block:8px;border-top:1px solid var(--linea)}
 .cuerpo p{margin-top:12px}
-#creditos[open] .cuerpo>*{animation:sube .5s var(--sale) backwards}
-#creditos[open] .cuerpo>:nth-child(2){animation-delay:.07s}
-#creditos[open] .cuerpo>:nth-child(3){animation-delay:.14s}
-#creditos[open] .cuerpo>:nth-child(4){animation-delay:.21s}
+#credits[open] .cuerpo>*{animation:sube .5s var(--sale) backwards}
+#credits[open] .cuerpo>:nth-child(2){animation-delay:.07s}
+#credits[open] .cuerpo>:nth-child(3){animation-delay:.14s}
+#credits[open] .cuerpo>:nth-child(4){animation-delay:.21s}
 
 @media(max-width:600px){
-  #creditos{margin:auto 0 0;width:100%;max-height:88dvh;border-radius:28px 28px 0 0;opacity:1;transform:translateY(100%)}
-  @starting-style{#creditos[open]{opacity:1;transform:translateY(100%)}}
+  .ala{height:64px}.abre{padding:0 34px 0 4px;border-radius:0 0 64px 0}.cierra{padding:0 8px 0 30px;border-radius:0 0 0 64px}
+  .ala .marca{padding:0 4px}.ala .marca img{width:94px;height:auto}.ala .cambia,.ala .codigo{display:none}.ala .baja{margin:0;padding:0 15px;font-size:15px}
+  #menu{padding:88px 28px 40px 20px;border-radius:0 0 120px 0}#menu:popover-open{clip-path:inset(0 0 0 0 round 0 0 120px 0)}#menu nav a{min-height:54px}.repo{margin-top:20px}
+  #credits{margin:auto 0 0;width:100%;max-height:88dvh;border-radius:28px 28px 0 0;opacity:1;transform:translateY(100%)}
+  @starting-style{#credits[open]{opacity:1;transform:translateY(100%)}}
 }
 @media(max-width:820px){
   .caso,.caso:nth-child(even),.dos,.cifra .ancho{grid-template-columns:1fr}
   .caso:nth-child(even)>div{order:0}
-  nav{padding-left:16px}nav .seccion{display:none}nav img{margin-right:4px}
+  .demo{grid-template-columns:minmax(0,1fr) auto;gap:12px;min-height:150px}#texto{min-height:2.6em}#tarjeta{grid-area:2/1/3/3}
   .boton{width:100%}
-  .alas{width:88vw;right:-26vw}
   .cifra b{justify-self:start;margin-bottom:.22em}
 }
 @media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
-<noscript><style>#creditos:target{display:flex;opacity:1;transform:none;position:fixed;inset:0;z-index:20}.cabeza button{display:none}</style></noscript>
+<noscript><style>#credits:target{display:flex;opacity:1;transform:none;position:fixed;inset:0;z-index:20}.cabeza button{display:none}</style></noscript>
 </head>
 <body>
-<nav data-refract="18" aria-label="Talktype">
-  <img class="claro" src="assets/talktype.svg" alt="Talktype" width="98" height="26">
-  <img class="oscuro" src="assets/talktype-oscuro.svg" alt="Talktype" width="98" height="26">
-  <a class="seccion" href="funciones" data-ir><span lang="es">Funciones</span><span lang="en">Features</span></a>
-  <a class="seccion" href="instalar" data-ir><span lang="es">Instalar</span><span lang="en">Install</span></a>
-  <button type="button" id="cambia"><span lang="es" aria-label="Switch to English">EN</span><span lang="en" aria-label="Cambiar a español">ES</span></button>
-  <a class="lleno" href="talktype-setup.exe"><span lang="es">Descargar</span><span lang="en">Download</span></a>
-</nav>
+<header class="ala abre">
+  <button type="button" class="menu" popovertarget="menu" aria-expanded="false"><i aria-hidden="true"></i><i aria-hidden="true"></i><span lang="es"><span class="lee">Menú</span></span><span lang="en"><span class="lee">Menu</span></span></button>
+  <a class="marca" href="./"><img src="assets/talktype-blanco.svg" alt="Talktype" width="128" height="24"></a>
+</header>
+<div class="ala cierra">
+  <a class="codigo" href="https://github.com/eyverode/talktype"><svg class="gato" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="lee"><span lang="es">Código fuente</span><span lang="en">Source code</span></span><svg class="estrella" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.2l-4.5 2.4.9-5L.8 6.1l5-.7z"/></svg><b data-cuenta><span lang="es">Estrella</span><span lang="en">Star</span></b></a>
+  <button type="button" class="cambia"><span lang="es"><span aria-label="Switch to English">EN</span></span><span lang="en"><span aria-label="Cambiar a español">ES</span></span></button>
+  <a class="baja" href="talktype-setup.exe"><span lang="es">Descargar</span><span lang="en">Download</span></a>
+</div>
+<div id="menu" popover>
+  <div class="ala abre"><button type="button" class="menu" popovertarget="menu" popovertargetaction="hide"><i aria-hidden="true"></i><i aria-hidden="true"></i><span class="lee"><span lang="es">Cerrar</span><span lang="en">Close</span></span></button><a class="marca" href="./" tabindex="-1" aria-hidden="true"><img src="assets/talktype-blanco.svg" alt="" width="128" height="24"></a></div>
+  <nav aria-label="Talktype">
+    <a href="features" data-ir><span lang="es">Funciones</span><span lang="en">Features</span></a>
+    <a href="film" data-ir><span lang="es">Película</span><span lang="en">Film</span></a>
+    <a href="install" data-ir><span lang="es">Instalar</span><span lang="en">Install</span></a>
+    <a href="limits" data-ir><span lang="es">Antes de instalar</span><span lang="en">Before you install</span></a>
+    <a href="mailto:eyverode@gmail.com?subject=Talktype%20bug"><span lang="es">Avisar de un error</span><span lang="en">Report a bug</span></a>
+  </nav>
+  <button type="button" class="cambia otro"><span lang="es">Read it in English</span><span lang="en">Leer en español</span></button>
+  <a class="repo" href="https://github.com/eyverode/talktype"><svg class="gato" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span><b>eyverode/talktype</b><span lang="es">Rust y C++, licencia MIT</span><span lang="en">Rust and C++, MIT licence</span></span><em><svg class="estrella" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.2l-4.5 2.4.9-5L.8 6.1l5-.7z"/></svg><b data-cuenta><span lang="es">Estrella</span><span lang="en">Star</span></b></em></a>
+</div>
 
 <main>
-<div class="hero">
-  <svg class="alas" viewBox="0 12 100 72" aria-hidden="true"><path d="M4 46L38 46C38 64.778 22.778 80 4 80Z"/><path d="M42 16L96 16C96 45.823 71.823 70 42 70Z"/></svg>
-  <div class="ancho">
+<div class="hero ancho">
     <h1><span lang="es">Hablas y ya está escrito.</span><span lang="en">You speak and it’s already written.</span></h1>
-    <p class="lema"><span lang="es">Talktype es dictado por voz para Windows. Pulsas una tecla, hablas y el texto aparece donde tengas el cursor. Todo ocurre en tu equipo.</span><span lang="en">Talktype is voice dictation for Windows. Press a key, speak, and the text lands wherever your cursor is. It all happens on your computer.</span></p>
-    <div class="botones">
-      <a class="boton" href="talktype-setup.exe"><span lang="es">Descargar para Windows</span><span lang="en">Download for Windows</span></a>
-      <a class="boton linea" href="https://github.com/eyverode/talktype"><span lang="es">Ver el código</span><span lang="en">See the code</span></a>
+    <div class="entrada">
+      <p class="lema"><span lang="es">Talktype es dictado por voz para Windows. Pulsas una tecla, hablas y el texto aparece donde tengas el cursor. Todo ocurre en tu equipo.</span><span lang="en">Talktype is voice dictation for Windows. Press a key, speak, and the text lands wherever your cursor is. It all happens on your computer.</span></p>
+      <div><a class="boton lleno" href="talktype-setup.exe"><span lang="es">Descargar para Windows</span><span lang="en">Download for Windows</span></a>
+      <small><span lang="es">Gratis y sin cuenta. Versión 1.4.0 para Windows 10 y 11 de 64 bits.</span><span lang="en">Free, no account. Version 1.4.0 for 64-bit Windows 10 and 11.</span></small></div>
     </div>
-    <small><span lang="es">Gratis y sin cuenta. Versión 1.4.0 para Windows 10 y 11 de 64 bits.</span><span lang="en">Free, no account. Version 1.4.0 for 64-bit Windows 10 and 11.</span></small>
     <div class="demo" aria-hidden="true">
-      <div class="teclas"><kbd>Ctrl</kbd><kbd><span lang="es">Espacio</span><span lang="en">Space</span></kbd></div>
-      <div><small><span lang="es">Mensaje</span><span lang="en">Message</span></small><p id="texto"></p></div>
+      <p id="texto"></p>
       <div id="tarjeta"><p id="oido"></p><div class="pie"><i></i><span></span></div></div>
+      <div class="teclas"><kbd>Ctrl</kbd><kbd><span lang="es">Espacio</span><span lang="en">Space</span></kbd></div>
     </div>
-  </div>
 </div>
 
 <section class="cifra">
@@ -242,7 +267,7 @@ html:has(#creditos[open]){overflow:hidden}
   </div>
 </section>
 
-<section class="cine ancho">
+<section class="cine ancho" id="film" tabindex="-1">
   <video data-sonido muted playsinline preload="none" poster="assets/talktype-en.webp" src="assets/talktype-en.mp4" aria-label="Talktype presentation video, with voice-over">
     <track kind="subtitles" srclang="en" label="English" src="assets/talktype-en.en.vtt">
     <track kind="subtitles" srclang="zh" label="简体中文" src="assets/talktype-en.zh.vtt">
@@ -256,7 +281,7 @@ html:has(#creditos[open]){overflow:hidden}
   </video>
 </section>
 
-<div class="ancho casos" id="funciones" tabindex="-1" style="outline:none">
+<div class="ancho casos" id="features" tabindex="-1" style="outline:none">
   <article class="caso">
     <div class="caso-texto">
       <h2><span lang="es">Una tecla en cualquier programa</span><span lang="en">One key, in any program</span></h2>
@@ -280,7 +305,7 @@ html:has(#creditos[open]){overflow:hidden}
   </article>
 </div>
 
-<section class="ancho dos" id="instalar" tabindex="-1" style="outline:none">
+<section class="ancho dos" id="install" tabindex="-1" style="outline:none">
   <h2><span lang="es">Instalar Talktype</span><span lang="en">Install Talktype</span></h2>
   <ol class="pasos">
     <li><h3><span lang="es">Abre el instalador</span><span lang="en">Open the installer</span></h3><p class="gris"><span lang="es">No pide permisos de administrador. Como el archivo no lleva firma de pago, Windows puede mostrar un aviso: pulsa «Más información» y «Ejecutar de todas formas».</span><span lang="en">It doesn’t ask for administrator rights. The file has no paid signature, so Windows may show a warning: choose “More info”, then “Run anyway”.</span></p></li>
@@ -289,7 +314,7 @@ html:has(#creditos[open]){overflow:hidden}
   </ol>
 </section>
 
-<section class="ancho dos" style="padding-top:0">
+<section class="ancho dos" id="limits" tabindex="-1" style="padding-top:0;outline:none">
   <h2><span lang="es">Antes de instalar</span><span lang="en">Before you install</span></h2>
   <dl>
     <div><dt><span lang="es">Tu voz</span><span lang="en">Your voice</span></dt><dd><span lang="es">El audio se procesa en tu equipo y Talktype no tiene servidor ni analítica. Se conecta para bajar modelos y buscar actualizaciones. Si activas el repaso del texto con una IA externa, ese texto va al proveedor que tú configures.</span><span lang="en">Audio is processed on your computer, and Talktype has no server and no analytics. It connects to download models and check for updates. If you turn on text clean-up with an outside AI, that text goes to the provider you set up.</span></dd></div>
@@ -312,12 +337,12 @@ html:has(#creditos[open]){overflow:hidden}
 </main>
 
 <footer class="ancho">
-  <p><span lang="es">Hecho por <a href="/">eyverode</a>. Licencia MIT.</span><span lang="en">Made by <a href="/">eyverode</a>. MIT licence.</span> · <a href="creditos" id="abre-creditos"><span lang="es">Créditos</span><span lang="en">Credits</span></a></p>
+  <p><span lang="es">Hecho por <a href="/">eyverode</a>. Licencia MIT.</span><span lang="en">Made by <a href="/">eyverode</a>. MIT licence.</span> · <a href="credits" id="abre-credits"><span lang="es">Créditos</span><span lang="en">Credits</span></a></p>
 </footer>
 
-<dialog id="creditos" aria-labelledby="creditos-titulo">
+<dialog id="credits" aria-labelledby="credits-titulo">
   <div class="cabeza">
-    <h2 id="creditos-titulo"><span lang="es">Créditos</span><span lang="en">Credits</span></h2>
+    <h2 id="credits-titulo"><span lang="es">Créditos</span><span lang="en">Credits</span></h2>
     <button type="button" autofocus><span lang="es">Cerrar</span><span lang="en">Close</span></button>
   </div>
   <div class="cuerpo">
@@ -345,11 +370,10 @@ html:has(#creditos[open]){overflow:hidden}
       </ul>
     </div>
     <div>
-      <h3><span lang="es">Letras y barra de vidrio</span><span lang="en">Fonts and glass bar</span></h3>
+      <h3><span lang="es">Letras</span><span lang="en">Fonts</span></h3>
       <ul>
         <li><strong><a href="assets/OFL-gabarito.txt">Gabarito</a></strong> · SIL OFL 1.1 · Copyright 2023 The Gabarito Project Authors</li>
         <li><strong><a href="assets/OFL-hankengrotesk.txt">Hanken Grotesk</a></strong> · SIL OFL 1.1 · Copyright 2021 The Hanken Grotesk Project Authors</li>
-        <li><strong><a href="assets/licencias/liquid-glass-MIT.txt">Liquid Glass</a></strong> · MIT · Copyright (c) 2026 tombanaszek1-sketch</li>
       </ul>
     </div>
     <p><a href="assets/licencias/LICENCIAS-TERCEROS.txt"><span lang="es">Todos los avisos de licencia</span><span lang="en">All licence notices</span></a></p>
@@ -359,7 +383,14 @@ html:has(#creditos[open]){overflow:hidden}
 <script>
 const $ = (s) => document.querySelector(s), raiz = document.documentElement
 const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches
-$('#cambia').onclick = () => { raiz.lang = raiz.lang === 'es' ? 'en' : 'es'; try { localStorage.setItem('talktype-idioma', raiz.lang) } catch {} ; n = -1 }
+for (const b of document.querySelectorAll('.cambia')) b.onclick = () => { raiz.lang = raiz.lang === 'es' ? 'en' : 'es'; try { localStorage.setItem('talktype-idioma', raiz.lang) } catch {} ; n = -1 }
+// El menú se escribe solo, como un dictado, desde el ala que abre.
+const menu = $('#menu'), abridor = $('header .menu')
+menu.addEventListener('toggle', (e) => { const si = e.newState === 'open'; abridor.setAttribute('aria-expanded', si); raiz.classList.toggle('con-menu', si) })
+// Las estrellas salen de un archivo de este mismo dominio: la página no pregunta a nadie más. Sin ninguna, queda la invitación.
+if (location.hostname === 'eyver.top') fetch('/stars.json').then((r) => r.json()).then(({ talktype: n }) => {
+  if (n > 0) for (const b of document.querySelectorAll('[data-cuenta]')) b.textContent = n < 1000 ? n : (n / 1000).toFixed(1).replace('.0', '') + 'k'
+}).catch(() => {})
 const ir = (id, behavior = quieto ? 'auto' : 'smooth') => { const s = document.getElementById(id); s.scrollIntoView({ behavior }); s.focus({ preventScroll: true }) }
 
 // Demostración: se oye la frase palabra a palabra y, al soltar, el texto cae entero.
@@ -393,9 +424,9 @@ else {
   requestAnimationFrame(onda)
 }
 
-// El titular entra palabra a palabra, como un dictado.
+// El titular entra palabra a palabra, como un dictado, y la comilla lo cierra.
 for (const s of document.querySelectorAll('h1 span')) {
-  s.innerHTML = s.textContent.split(' ').map((p, k) => `<i style="--k:${k}">${p}</i>`).join(' ')
+  s.innerHTML = s.textContent.split(' ').map((p, k) => `<i style="--k:${k}">${p}</i>`).join(' ') + '<svg class="fin" viewBox="4 16 92 64" aria-hidden="true"><path d="M42 16L96 16C96 45.823 71.823 70 42 70Z"/><path d="M4 46L38 46C38 64.778 22.778 80 4 80Z"/></svg>'
 }
 // Solo se esconde lo que el observador confirma que está fuera de la vista: si falla, todo se ve.
 if (!quieto && 'IntersectionObserver' in window) {
@@ -408,7 +439,7 @@ if (!quieto && 'IntersectionObserver' in window) {
   for (const e of document.querySelectorAll('.cifra,.cine,.caso,.pasos,dl,.apoyo')) mira.observe(e)
 }
 
-const creditos = $('#creditos'), enlace = $('#abre-creditos')
+const creditos = $('#credits'), enlace = $('#abre-credits')
 const abre = () => {
   if (creditos.open) return
   const r = enlace.getBoundingClientRect(), dentro = r.top < innerHeight && r.bottom > 0
@@ -422,28 +453,29 @@ let fuera = false
 creditos.onpointerdown = (e) => { fuera = e.target === creditos }
 creditos.onclick = (e) => { if (fuera && e.target === creditos) creditos.close() }
 creditos.onclose = () => {
-  if (ruta() === 'creditos') history.state?.dentro ? history.back() : history.replaceState(null, '', './')
+  if (ruta() === 'credits') history.state?.dentro ? history.back() : history.replaceState(null, '', './')
   enlace.focus({ preventScroll: true })
 }
 // Rutas limpias (/talktype/funciones), nunca «#»: cada una tiene su .html, que trae aquí a quien entra directo o recarga.
-const RUTAS = ['funciones', 'instalar', 'creditos'], ruta = () => location.pathname.split('/').pop()
-for (const a of document.querySelectorAll('[data-ir],#abre-creditos')) a.onclick = (e) => {
+const RUTAS = ['features', 'film', 'install', 'limits', 'credits'], ANTES = { funciones: 'features', instalar: 'install', creditos: 'credits' }, ruta = () => location.pathname.split('/').pop()
+for (const a of document.querySelectorAll('[data-ir],#abre-credits')) a.onclick = (e) => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return // pestaña o ventana nueva: lo hace el navegador
   e.preventDefault()
   if (a.href !== location.href) history.pushState({ dentro: true }, '', a.href)
+  if (menu.matches(':popover-open')) menu.hidePopover()
   a === enlace ? abre() : ir(ruta())
 }
-addEventListener('popstate', () => { ruta() === 'creditos' ? abre() : creditos.close() })
+addEventListener('popstate', () => { ruta() === 'credits' ? abre() : creditos.close() })
 const entra = () => {
   let id = location.hash.slice(1) // enlaces viejos con #
   try { id = sessionStorage.talktypeRuta || id; sessionStorage.removeItem('talktypeRuta') } catch {}
+  id = ANTES[id] || id
   if (!RUTAS.includes(id)) return
   history.replaceState(null, '', id)
-  id === 'creditos' ? abre() : ir(id, 'instant')
+  id === 'credits' ? abre() : ir(id, 'instant')
 }
 addEventListener('hashchange', entra); entra()
 </script>
-<script src="assets/vidrio.js"></script>
 <script src="assets/autoplay.js" data-acento="#ff9c85" data-icono="#ff9c85" data-fondo="#251815"></script>
 </body>
 </html>
