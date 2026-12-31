@@ -7261,7 +7261,7 @@ dependencies = [
  "transcribe-cpp",
  "webkit2gtk-sys",
  "whatlang",
- "windows 0.61.3",
+ "windows 0.62.2",
  "windows-numerics 0.2.0",
  "winit",
  "winreg 0.55.0",
@@ -7275,7 +7275,7 @@ dependencies = [
  "rfd",
  "tauri-winres",
  "tempfile",
- "windows 0.61.3",
+ "windows 0.62.2",
  "winreg 0.55.0",
  "zip",
 ]
