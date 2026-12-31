@@ -1,0 +1,5 @@
+[alias]
+rapido = "build --locked --profile rapido -p talktype"
+empaquetar = "run --locked --quiet -p herramientas -- empaquetar"
+licencias = "run --locked --quiet -p herramientas -- licencias"
+pruebas = "test --locked --profile rapido --workspace"

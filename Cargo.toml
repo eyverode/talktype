@@ -1,0 +1,26 @@
+[workspace]
+members = ["app", "herramientas", "instalador"]
+resolver = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "unwind"
+
+# Same speed where it matters (the engine is C++), far quicker to build.
+[profile.rapido]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+strip = false
+
+# Keep the native recognizer and dependencies fully optimized. Spend less
+# time optimizing the UI and installer on every edit.
+[profile.rapido.package.talktype]
+opt-level = 0
+codegen-units = 128
+
+[profile.rapido.package.talktype-setup]
+opt-level = 1

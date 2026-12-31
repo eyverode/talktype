@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- Brand guidelines. `node pdf.mjs` prints this page to PDF: talktype-guidelines.pdf (English) and talktype-manual.pdf (?es). -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Talktype</title>
+<style>
+@font-face{font-family:Gabarito;src:url(../../docs/assets/gabarito-800.woff2);font-weight:800}
+@font-face{font-family:Hanken;src:url(../../docs/assets/hanken-400.woff2);font-weight:400}
+@font-face{font-family:Hanken;src:url(../../docs/assets/hanken-700.woff2);font-weight:700}
+@page{size:1600px 900px;margin:0}
+:root{--rojo:#bf2508;--vino:#4a0f2a;--tinta:#251815;--gris:#60514e;--papel:#f5f2f2;--noche:#170c0a;--brasa:#f9674d}
+*{box-sizing:border-box;margin:0}
+body{font:400 24px/1.5 Hanken,sans-serif;color:var(--tinta);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+section{position:relative;width:1600px;height:900px;padding:96px;overflow:hidden;break-after:page;background:#fff}
+section:last-of-type{break-after:auto}
+h1,h2{font:800 176px/.92 Gabarito;letter-spacing:-.035em}
+h2{font-size:88px;line-height:1;max-width:11ch}
+p{max-width:30em;color:var(--gris);text-wrap:pretty}
+b{color:var(--tinta)}
+small{font-size:18px;line-height:1.4;color:var(--gris);display:block}
+.rojo{background:var(--rojo);color:#fff}.rojo p,.rojo small{color:#fff}
+.vino{background:var(--vino);color:#fff}.vino p,.vino small{color:#efd8df}
+.noche{background:var(--noche);color:#f5f2f2}.noche p,.noche small{color:#aa9f9c}
+.papel{background:var(--papel)}
+.dos{display:grid;grid-template-columns:560px 1fr;gap:96px}
+.dos p{margin-top:32px}
+.abajo{position:absolute;left:96px;bottom:96px}
+.gigante{position:absolute;fill:#fff}
+.fila{display:flex;align-items:flex-end;gap:72px}
+.logo path{vector-effect:none}
+</style>
+<body>
+
+<section class="rojo">
+  <svg class="gigante" style="right:-150px;top:-60px;width:1180px;fill:#ffffff1f" viewBox="4 16 92 64"><path d="M4 46L38 46C38 64.778 22.778 80 4 80Z"/><path d="M42 16L96 16C96 45.823 71.823 70 42 70Z"/></svg>
+  <div class="abajo"><h1 data-t="lema"></h1></div>
+  <div data-logo="#fff" style="position:absolute;left:96px;top:96px;width:300px"></div>
+</section>
+
+<section>
+  <h2 data-t="idea"></h2>
+  <p style="margin-top:32px" data-t="idea2"></p>
+  <svg style="position:absolute;right:96px;bottom:96px;width:760px" viewBox="4 16 92 64"><path fill="#4a0f2a" d="M4 46L38 46C38 64.778 22.778 80 4 80Z"/><path fill="#bf2508" d="M42 16L96 16C96 45.823 71.823 70 42 70Z"/></svg>
+</section>
+
+<section class="papel dos">
+  <div><h2 data-t="aire"></h2><p data-t="aire2"></p></div>
+  <div style="align-self:center"><div id="aire" style="position:relative;background:#fff"></div></div>
+</section>
+
+<section>
+  <h2 data-t="tam" style="max-width:16ch"></h2>
+  <p style="margin-top:32px" data-t="tam2"></p>
+  <div class="fila abajo">
+    <div><div data-logo style="width:520px;margin-bottom:28px"></div><small data-t="t1"></small></div>
+    <div><div data-logo style="height:24px;width:94px;margin-bottom:28px"></div><small data-t="t2"></small></div>
+    <div><img src="../logo/app-icon-512.svg" width="160" style="border-radius:36px;display:block;margin-bottom:28px" alt=""><small data-t="t3"></small></div>
+    <div><img src="../logo/small-32-one-color-dark.svg" width="32" style="display:block;margin-bottom:28px" alt=""><small>32 px</small></div>
+    <div><img src="../logo/small-16-one-color-dark.svg" width="16" style="display:block;margin-bottom:28px" alt=""><small>16 px</small></div>
+  </div>
+</section>
+
+<section style="padding:0;display:grid;grid-template:1fr 1fr/1fr 1fr" id="fondos"></section>
+
+<section class="papel">
+  <h2 data-t="no" style="max-width:none"></h2>
+  <div id="no" style="position:absolute;left:96px;right:96px;bottom:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:56px 72px"></div>
+</section>
+
+<section style="padding:0;display:flex" id="colores"></section>
+
+<section class="dos">
+  <div><h2 data-t="letra"></h2><p data-t="letra2"></p></div>
+  <div style="align-self:end">
+    <div style="font:800 330px/.8 Gabarito;letter-spacing:-.04em;color:var(--rojo)">Aa</div>
+    <small style="margin:36px 0 64px">Gabarito · 700, 800</small>
+    <div style="font-size:42px;line-height:1.3" data-t="muestra"></div>
+    <small style="margin-top:20px">Hanken Grotesk · 400, 700</small>
+  </div>
+</section>
+
+<section class="vino">
+  <h2 data-t="mov"></h2><p style="margin-top:32px" data-t="mov2"></p>
+  <svg id="mov" style="position:absolute;left:96px;bottom:96px;width:1408px;overflow:visible" viewBox="0 0 1408 230"></svg>
+</section>
+
+<section class="noche">
+  <h2 data-t="voz" style="max-width:14ch"></h2>
+  <div class="abajo" style="right:96px;display:grid;grid-template-columns:1fr 1fr;gap:72px" id="voz"></div>
+</section>
+
+<script type="module">
+const es=location.search==='?es';document.documentElement.lang=es?'es':'en'
+const T={
+ lema:['You speak<br>and it’s already<br>written.','Hablas y ya<br>está escrito.'],
+ idea:['Two quotation marks that fly','Unas comillas que vuelan'],
+ idea2:['Quotation marks hold what someone said. Here they are also two wings: the voice that becomes text.','Las comillas guardan lo que alguien dijo. Aquí también son dos alas: la voz que se convierte en texto.'],
+ aire:['Leave it room','Déjale aire'],
+ aire2:['On every side, at least the height of the large wing. Scale the files in proportion and never retype the name.','Por cada lado, al menos la altura del ala grande. Escala los archivos en proporción y no reescribas nunca el nombre.'],
+ tam:['Space decides the version','El espacio decide la versión'],
+ tam2:['Below 24 px high the logo gives way to the symbol. At 32 and 16 px the symbol has its own, sturdier drawing.','Por debajo de 24 px de alto, el logo cede el sitio al símbolo. A 32 y 16 px el símbolo tiene su propio dibujo, más firme.'],
+ t1:['Logo','Logo'],t2:['Smallest logo, 24 px','Logo mínimo, 24 px'],t3:['App icon','Icono de la app'],
+ no:['Leave the drawing alone','No toques el dibujo'],
+ letra:['One voice to speak, one to read','Una letra que habla y otra que se lee'],
+ letra2:['Gabarito for headlines, always short. Hanken Grotesk for everything else. Both are open, under the SIL OFL 1.1.','Gabarito para los títulos, siempre cortos. Hanken Grotesk para todo lo demás. Las dos son libres, con licencia SIL OFL 1.1.'],
+ muestra:['Hold the key, speak and let go. The text is already in place.','Mantén la tecla, habla y suelta. El texto ya está en su sitio.'],
+ mov:['It lands, it doesn’t bounce','Se posa, no rebota'],
+ mov2:['The wings beat once and settle: 1.1 s with cubic-bezier(.16, 1, .3, 1), the small one first. With reduced motion they are simply there.','Las alas baten una vez y se asientan: 1,1 s con cubic-bezier(.16, 1, .3, 1), primero la pequeña. Con «reducir movimiento», ya están en su sitio.'],
+ voz:['Say what happened. Nothing else.','Di lo que pasó. Nada más.'],
+}
+for(const e of document.querySelectorAll('[data-t]'))e.innerHTML=T[e.dataset.t][+es]
+
+const logo=(await(await fetch('../logo/talktype.svg')).text()).replace(/viewBox="[^"]*"/,''),W=882.76,H=136.76
+const pinta=(a,b,c)=>logo.replace('#4a0f2a',a).replace('#bf2508',b).replace('#251815',c).replace('<svg ','<svg class="logo" style="display:block;width:100%;overflow:visible" viewBox="VB" ')
+const tmp=document.createElement('div');tmp.innerHTML=pinta('#000','#000','#000').replace('VB','0 0 1 1');document.body.append(tmp)
+const bb=tmp.firstChild.getBBox();tmp.remove();const vb=`${bb.x} ${bb.y} ${bb.width} ${bb.height}`
+const L=(a='#4a0f2a',b='#bf2508',c='#251815')=>pinta(a,b,c).replace('VB',vb)
+for(const e of document.querySelectorAll('[data-logo]')){const c=e.dataset.logo;e.innerHTML=c?L(c,c,c):L()}
+
+// clear space: x = height of the large wing (115.39 units of the drawing)
+const x=115.391,m=document.getElementById('aire');m.innerHTML=L().replace(vb,`${bb.x-x} ${bb.y-x} ${bb.width+2*x} ${bb.height+2*x}`)
+const s=m.querySelector('svg'),caja=(X,Y)=>`<rect x="${X}" y="${Y}" width="${x}" height="${x}" fill="#bf2508" fill-opacity=".12"/><text x="${X+x/2}" y="${Y+x/2+9}" text-anchor="middle" font-family="Hanken" font-weight="700" font-size="26" fill="#bf2508">x</text>`
+s.insertAdjacentHTML('beforeend',caja(bb.x-x,bb.y+bb.height/2-x/2)+caja(bb.x+bb.width,bb.y+bb.height/2-x/2)+caja(bb.x+bb.width/2-x/2,bb.y-x)+caja(bb.x+bb.width/2-x/2,bb.y+bb.height)+`<rect x="${bb.x}" y="${bb.y}" width="${bb.width}" height="${bb.height}" fill="none" stroke="#bf2508" stroke-width="1.5" stroke-dasharray="6 6"/>`)
+
+// contrast is computed, never typed
+const lum=h=>{const[r,g,b]=[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b}
+const con=(a,b)=>{const[p,q]=[lum(a),lum(b)].sort((m,n)=>n-m);return((p+.05)/(q+.05)).toFixed(1).replace('.',es?',':'.')+':1'}
+document.getElementById('fondos').innerHTML=[['#ffffff','#4a0f2a','#bf2508','#251815','#60514e'],['#170c0a','#f5f2f2','#f9674d','#f5f2f2','#aa9f9c'],['#bf2508','#ffffff','#ffffff','#ffffff','#ffffff'],['#4a0f2a','#ffffff','#ffffff','#ffffff','#efd8df']].map(([f,a,b,c,t])=>`<div style="background:${f};display:grid;place-items:center;position:relative"><div style="width:440px">${L(a,b,c)}</div><small style="position:absolute;left:48px;bottom:36px;color:${t}">${f.toUpperCase()} · ${con(f,b)}</small></div>`).join('')
+
+const N=es?['No lo deformes','No lo gires','No cambies los colores','No le pongas sombra','No lo dejes en contorno','No cambies las alas de sitio']:['Don’t stretch it','Don’t tilt it','Don’t change its colours','Don’t add a shadow','Don’t outline it','Don’t move the wings']
+const D=[`<div style="transform:scale(1.25,.7);transform-origin:left">${L()}</div>`,`<div style="transform:rotate(-9deg)">${L()}</div>`,L('#196aaf','#2bb28c','#196aaf'),`<div style="filter:drop-shadow(0 12px 8px #0008)">${L()}</div>`,L('none','none','none').replace(/<path/g,'<path stroke="#251815" stroke-width="3"'),L().replace('id="ala-menor"','transform="translate(700 0)"').replace('id="ala-mayor"','transform="translate(690 0)"').replace('id="wordmark"','transform="translate(-275 0)"')]
+document.getElementById('no').innerHTML=N.map((t,i)=>`<div style="border-top:2px solid var(--tinta);padding-top:20px"><small style="color:var(--tinta)">${t}</small><div style="width:270px;height:120px;display:grid;align-items:center;margin-top:16px"><div>${D[i]}</div></div></div>`).join('')
+
+const C=es?['Papel','fondo','Rojo','símbolo y botón principal','Vino','ala pequeña','Tinta','texto','Brasa','el rojo, en oscuro']:['Paper','background','Red','symbol and main button','Wine','small wing','Ink','text','Ember','the red, in the dark']
+document.getElementById('colores').innerHTML=[['#f5f2f2',5,'#251815'],['#bf2508',4.2,'#ffffff'],['#4a0f2a',2.4,'#ffffff'],['#251815',2.2,'#f5f2f2'],['#f9674d',2.2,'#170c0a']].map(([h,g,t],i)=>{const rgb=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)).join(' ');return`<div style="flex:${g} 0 0;background:${h};color:${t};padding:96px 0 96px ${i?36:96}px;display:flex;flex-direction:column;justify-content:space-between"><div style="font:800 ${i<2?88:48}px/1 Gabarito;letter-spacing:-.03em">${C[2*i]}</div><small style="color:inherit;padding-right:20px">${C[2*i+1]}<br><br>${h.toUpperCase()}<br>${rgb}<br>${con(h,t)}</small></div>`}).join('')
+
+document.getElementById('mov').innerHTML=[0,.12,.3,.6,1].map((p,i)=>{const e=1-(1-p)**4,a=-70*(1-e);return`<g transform="translate(${i*275} -20) scale(2.9)" fill="#fff" opacity="${.18+.82*e}"><path transform="rotate(${a} 4 46)" d="M4 46L38 46C38 64.778 22.778 80 4 80Z"/><path transform="rotate(${a*.6} 42 16)" d="M42 16L96 16C96 45.823 71.823 70 42 70Z"/></g>`}).join('')
+
+const V=es?[['Hablas y ya está escrito.','Corto, en presente y para una persona.'],['Transcrito en tu equipo.','Un hecho que se puede comprobar, sin adjetivos.'],['No se pudo pegar. El texto está en el historial.','Un error dice qué pasó y dónde seguir.'],['Revoluciona tu productividad con IA.','Esto no lo decimos.']]:[['You speak and it’s already written.','Short, in the present, to one person.'],['Transcribed on your computer.','A fact anyone can check, no adjectives.'],['Couldn’t paste. The text is in your history.','An error says what happened and where to go.'],['Revolutionise your productivity with AI.','We don’t say this.']]
+document.getElementById('voz').innerHTML=V.map(([a,b],i)=>`<div><div style="font:800 44px/1.1 Gabarito;letter-spacing:-.02em;margin-bottom:14px;${i==3?'color:#7d6f6d;text-decoration:line-through;text-decoration-thickness:3px':''}">${a}</div><small>${b}</small></div>`).join('')
+await document.fonts.ready;document.body.dataset.listo=1
+</script>
