@@ -35,7 +35,7 @@ jobs:
               --pattern talktype-setup.exe --pattern talktype-setup.exe.sha256 --pattern version.json
             cd docs && sha256sum --check talktype-setup.exe.sha256
           fi
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with: { path: docs }
       - id: deploy
         uses: actions/deploy-pages@v4
