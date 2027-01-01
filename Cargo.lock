@@ -7262,7 +7262,7 @@ dependencies = [
  "webkit2gtk-sys",
  "whatlang",
  "windows 0.61.3",
- "windows-numerics 0.2.0",
+ "windows-numerics 0.3.1",
  "winit",
  "winreg 0.55.0",
 ]
