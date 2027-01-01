@@ -1,6 +1,6 @@
 //! Tareas del proyecto:
 //!   cargo empaquetar [perfil] [carpeta]   deja talktype-setup.exe, su .sha256 y version.json
-//!   cargo licencias                       rehace LICENCIAS-TERCEROS.txt al cambiar las dependencias
+//!   cargo licencias                       rehace NOTICE.txt al cambiar las dependencias
 //! Empaquetar necesita VULKAN_SDK en el entorno y su carpeta Lib en LIB.
 
 use serde_json::Value;
@@ -83,7 +83,7 @@ fn package(root: &Path, profile: &str, dest: &str) -> Res<()> {
     for exe in ["talktype.exe", "uninstall.exe"] {
         copy_masked(&bin.join(exe), &payload.join(exe))?;
     }
-    for text in ["LICENSE", "LICENCIAS-TERCEROS.txt"] {
+    for text in ["LICENSE", "NOTICE.txt"] {
         fs::copy(root.join(text), payload.join(text))?;
     }
     for entry in fs::read_dir(root.join("app/transcribe-libs"))? {
@@ -219,7 +219,7 @@ fn licences(root: &Path) -> Res<()> {
         if p["source"].is_null() || !used.contains(&(text("name"), text("version"))) {
             continue;
         }
-        let licence = p["license"].as_str().unwrap_or("ver archivo");
+        let licence = p["license"].as_str().unwrap_or("see file");
         let name = format!("{} {} ({licence})", text("name"), text("version"));
         let folder = Path::new(text("manifest_path"))
             .parent()
@@ -240,7 +240,7 @@ fn licences(root: &Path) -> Res<()> {
 
     let rule = "=".repeat(78);
     let mut out = vec![
-        "Talktype incluye material de terceros. Estos son sus avisos y licencias.".to_string(),
+        "Talktype includes third-party material. These are its notices and licences.".to_string(),
         String::new(),
     ];
     for (folder, only_txt) in [("licencias", false), ("app/resources/fonts", true)] {
@@ -268,12 +268,12 @@ fn licences(root: &Path) -> Res<()> {
     }
     let missing = bare.len();
     if missing > 0 {
-        let title = "Sin archivo de licencia en su paquete; se usan con la licencia que declaran:";
+        let title = "Published without a licence file of their own; used under the licence they declare:";
         out.extend([rule.clone(), title.into()]);
         out.extend(bare);
         out.push(String::new());
     }
-    fs::write(root.join("LICENCIAS-TERCEROS.txt"), out.join("\n"))?;
+    fs::write(root.join("NOTICE.txt"), out.join("\n"))?;
     println!(
         "{} paquetes, {count} textos, {missing} sin archivo",
         used.len()

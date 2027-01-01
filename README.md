@@ -21,7 +21,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Talktype: you speak and it is already written" width="100%">
+  <img src=".github/banner-en.webp" alt="Talktype: you speak and it is already written" width="100%">
 </p>
 
 ## Why Talktype
@@ -196,7 +196,7 @@ Found a bug or have an idea? Read the [contributing guide](CONTRIBUTING.md). To 
 
 ## License
 
-Made by **eyverode** ([@eyverode](https://github.com/eyverode)). Code under the [MIT licence](LICENSE). It includes open-source components under their own licences, collected in [`LICENCIAS-TERCEROS.txt`](LICENCIAS-TERCEROS.txt). Gabarito and Hanken Grotesk are open fonts (SIL OFL).
+Made by **eyverode** ([@eyverode](https://github.com/eyverode)). Code under the [MIT licence](LICENSE). It includes open-source components under their own licences, collected in [`NOTICE.txt`](NOTICE.txt). Gabarito and Hanken Grotesk are open fonts (SIL OFL).
 
 ## Star History
 

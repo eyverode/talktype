@@ -21,7 +21,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Talktype: 말하는 순간, 이미 글이 됩니다" width="100%">
+  <img src=".github/banner-en.webp" alt="Talktype: 말하는 순간, 이미 글이 됩니다" width="100%">
 </p>
 
 ## Talktype를 선택하는 이유
@@ -196,7 +196,7 @@ cargo empaquetar                    # dist/talktype-setup.exe 생성
 
 ## 라이선스
 
-**eyverode**([@eyverode](https://github.com/eyverode))가 만들었습니다. 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 각자의 라이선스를 따르는 오픈 소스 구성 요소가 포함되어 있으며, [`LICENCIAS-TERCEROS.txt`](LICENCIAS-TERCEROS.txt)에 정리되어 있습니다. Gabarito와 Hanken Grotesk는 오픈 글꼴(SIL OFL)입니다.
+**eyverode**([@eyverode](https://github.com/eyverode))가 만들었습니다. 코드는 [MIT 라이선스](LICENSE)를 따릅니다. 각자의 라이선스를 따르는 오픈 소스 구성 요소가 포함되어 있으며, [`NOTICE.txt`](NOTICE.txt)에 정리되어 있습니다. Gabarito와 Hanken Grotesk는 오픈 글꼴(SIL OFL)입니다.
 
 ## 스타 기록
 

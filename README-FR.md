@@ -21,7 +21,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Talktype : vous parlez, et c’est déjà écrit" width="100%">
+  <img src=".github/banner-en.webp" alt="Talktype : vous parlez, et c’est déjà écrit" width="100%">
 </p>
 
 ## Pourquoi Talktype
@@ -196,7 +196,7 @@ Un bug ou une idée ? Lisez le [guide de contribution](CONTRIBUTING.md). Pour s
 
 ## Licence
 
-Réalisé par **eyverode** ([@eyverode](https://github.com/eyverode)). Code sous [licence MIT](LICENSE). Il inclut des composants open source sous leurs propres licences, réunies dans [`LICENCIAS-TERCEROS.txt`](LICENCIAS-TERCEROS.txt). Gabarito et Hanken Grotesk sont des polices libres (SIL OFL).
+Réalisé par **eyverode** ([@eyverode](https://github.com/eyverode)). Code sous [licence MIT](LICENSE). Il inclut des composants open source sous leurs propres licences, réunies dans [`NOTICE.txt`](NOTICE.txt). Gabarito et Hanken Grotesk sont des polices libres (SIL OFL).
 
 ## Historique des étoiles
 

@@ -21,7 +21,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Talktype：话音刚落，文字已成" width="100%">
+  <img src=".github/banner-en.webp" alt="Talktype：话音刚落，文字已成" width="100%">
 </p>
 
 ## 为什么选择 Talktype
@@ -196,7 +196,7 @@ cargo empaquetar                    # 生成 dist/talktype-setup.exe
 
 ## 许可证
 
-作者 **eyverode**（[@eyverode](https://github.com/eyverode)）。代码采用 [MIT 许可证](LICENSE)。内含的开源组件各有许可证，汇总在 [`LICENCIAS-TERCEROS.txt`](LICENCIAS-TERCEROS.txt)。Gabarito 和 Hanken Grotesk 是开放字体（SIL OFL）。
+作者 **eyverode**（[@eyverode](https://github.com/eyverode)）。代码采用 [MIT 许可证](LICENSE)。内含的开源组件各有许可证，汇总在 [`NOTICE.txt`](NOTICE.txt)。Gabarito 和 Hanken Grotesk 是开放字体（SIL OFL）。
 
 ## Star 历史
 

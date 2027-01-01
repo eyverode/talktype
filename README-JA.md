@@ -21,7 +21,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Talktype：話した言葉が、もう文章に" width="100%">
+  <img src=".github/banner-en.webp" alt="Talktype：話した言葉が、もう文章に" width="100%">
 </p>
 
 ## Talktype を選ぶ理由
@@ -196,7 +196,7 @@ cargo empaquetar                    # dist/talktype-setup.exe を出力
 
 ## ライセンス
 
-**eyverode**（[@eyverode](https://github.com/eyverode)）が制作しました。コードは [MIT ライセンス](LICENSE)です。それぞれのライセンスに基づくオープンソースコンポーネントを含み、[`LICENCIAS-TERCEROS.txt`](LICENCIAS-TERCEROS.txt) にまとめています。Gabarito と Hanken Grotesk はオープンフォント（SIL OFL）です。
+**eyverode**（[@eyverode](https://github.com/eyverode)）が制作しました。コードは [MIT ライセンス](LICENSE)です。それぞれのライセンスに基づくオープンソースコンポーネントを含み、[`NOTICE.txt`](NOTICE.txt) にまとめています。Gabarito と Hanken Grotesk はオープンフォント（SIL OFL）です。
 
 ## Star の推移
 

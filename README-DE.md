@@ -21,7 +21,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Talktype: Du sprichst, und es steht schon da" width="100%">
+  <img src=".github/banner-en.webp" alt="Talktype: Du sprichst, und es steht schon da" width="100%">
 </p>
 
 ## Warum Talktype
@@ -196,7 +196,7 @@ Einen Fehler gefunden oder eine Idee? Lies den [Leitfaden zum Mitwirken](CONTRIB
 
 ## Lizenz
 
-Von **eyverode** ([@eyverode](https://github.com/eyverode)). Der Code steht unter der [MIT-Lizenz](LICENSE). Er enthält Open-Source-Komponenten unter deren eigenen Lizenzen, gesammelt in [`LICENCIAS-TERCEROS.txt`](LICENCIAS-TERCEROS.txt). Gabarito und Hanken Grotesk sind freie Schriften (SIL OFL).
+Von **eyverode** ([@eyverode](https://github.com/eyverode)). Der Code steht unter der [MIT-Lizenz](LICENSE). Er enthält Open-Source-Komponenten unter deren eigenen Lizenzen, gesammelt in [`NOTICE.txt`](NOTICE.txt). Gabarito und Hanken Grotesk sind freie Schriften (SIL OFL).
 
 ## Sterne-Verlauf
 

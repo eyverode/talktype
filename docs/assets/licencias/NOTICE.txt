@@ -1,7 +1,7 @@
-Talktype incluye material de terceros. Estos son sus avisos y licencias.
+Talktype includes third-party material. These are its notices and licences.
 
 ==============================================================================
-codigo-base-MIT
+code-base-MIT
 ==============================================================================
 MIT License
 
@@ -17467,7 +17467,7 @@ Apache License
    limitations under the License.
 
 ==============================================================================
-Sin archivo de licencia en su paquete; se usan con la licencia que declaran:
+Published without a licence file of their own; used under the licence they declare:
 Inflector 0.11.4 (BSD-2-Clause)
 accesskit 0.25.2 (MIT OR Apache-2.0)
 accesskit_consumer 0.39.3 (MIT OR Apache-2.0)

@@ -21,7 +21,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Talktype: вы говорите — и всё уже написано" width="100%">
+  <img src=".github/banner-en.webp" alt="Talktype: вы говорите — и всё уже написано" width="100%">
 </p>
 
 ## Почему Talktype
@@ -196,7 +196,7 @@ cargo empaquetar                    # создаёт dist/talktype-setup.exe
 
 ## Лицензия
 
-Автор — **eyverode** ([@eyverode](https://github.com/eyverode)). Код распространяется по [лицензии MIT](LICENSE). В состав входят компоненты с открытым исходным кодом под собственными лицензиями, они собраны в [`LICENCIAS-TERCEROS.txt`](LICENCIAS-TERCEROS.txt). Gabarito и Hanken Grotesk — открытые шрифты (SIL OFL).
+Автор — **eyverode** ([@eyverode](https://github.com/eyverode)). Код распространяется по [лицензии MIT](LICENSE). В состав входят компоненты с открытым исходным кодом под собственными лицензиями, они собраны в [`NOTICE.txt`](NOTICE.txt). Gabarito и Hanken Grotesk — открытые шрифты (SIL OFL).
 
 ## История звёзд
 

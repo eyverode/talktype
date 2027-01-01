@@ -21,7 +21,7 @@
 </div>
 
 <p align="center">
-  <img src=".github/banner-en.png" alt="Talktype: hablas y ya está escrito" width="100%">
+  <img src=".github/banner-en.webp" alt="Talktype: hablas y ya está escrito" width="100%">
 </p>
 
 ## Por qué Talktype
@@ -196,7 +196,7 @@ cargo empaquetar                    # deja dist/talktype-setup.exe
 
 ## Licencia
 
-Hecho por **eyverode** ([@eyverode](https://github.com/eyverode)). Código con [licencia MIT](LICENSE). Incluye componentes de código abierto con sus propias licencias, reunidas en [`LICENCIAS-TERCEROS.txt`](LICENCIAS-TERCEROS.txt). Gabarito y Hanken Grotesk son fuentes abiertas (SIL OFL).
+Hecho por **eyverode** ([@eyverode](https://github.com/eyverode)). Código con [licencia MIT](LICENSE). Incluye componentes de código abierto con sus propias licencias, reunidas en [`NOTICE.txt`](NOTICE.txt). Gabarito y Hanken Grotesk son fuentes abiertas (SIL OFL).
 
 ## Historial de estrellas
 
