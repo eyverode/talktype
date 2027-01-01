@@ -21,13 +21,13 @@ name = "uninstall"
 
 [build-dependencies]
 tauri-winres = "0.3"
-zip = { version = "4", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 
 [dependencies]
 eframe = { version = "0.38", default-features = false, features = ["accesskit", "glow", "system_fonts"] }
 rfd = { version = "0.15", default-features = false }
 winreg = "0.55"
-zip = { version = "4", default-features = false, features = ["deflate"] }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 
 [dependencies.windows]
 version = "0.61.3"
